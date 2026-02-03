@@ -1,0 +1,78 @@
+<!-- Q1-Question 1: Throttled Click Counter (Medium Level)
+Problem Statement
+You are given a button and a paragraph element.
+Implement a throttled click counter using JavaScript.
+Requirements
+The count should increase when the button is clicked.
+Only one click per second should be counted. //extra points
+Any extra clicks within the same 1-second window must be ignored. // extra points
+The UI should always display the correct count value.
+Starter HTML
+<button id="btn">Click</button>
+<p id="count">0</p>
+Constraints
+You must use setTimeout.
+
+You must use a closure to manage state.
+
+Do not use global variables.
+
+Do not use inline event handlers (onclick).
+
+Notes
+
+The button should remain clickable, but extra clicks should not affect the count.
+
+The solution should demonstrate proper control over execution timing. -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Throttled Click Counter</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-screen  bg-gray-100 text-white">
+
+  <div class="bg-gray-300 p-8  space-y-6 w-80">
+    
+    <h1 class="text-xl font-semibold">Throttled Click Counter</h1>
+
+    <p id="count" class="text-5xl font-bold text-green-400 ">0</p>
+
+    <button
+      id="btn"
+      class="w-full py-3 bg-red-400  rounded-lg font-medium "
+    >
+      Click Me
+    </button>
+</div>
+
+  <script>
+    (function () {
+      const but = document.getElementById("btn");
+      const countE = document.getElementById("count");
+    function createThrottledCounter() {
+        let count = 0;
+        let isAllowed = true;
+        return function () {
+          if (!isAllowed) return;
+
+          count++;
+          countE.innerText = count;
+
+          isAllowed = false;
+
+          setTimeout(() => {
+            isAllowed =true;
+          }, 1000);
+        };
+      }
+    const throttledClick = createThrottledCounter();
+      but.addEventListener("click", throttledClick);
+    })();
+  </script>
+
+</body>
+</html>
